@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Nunito+Sans:opsz,wght@6..12,500;6..12,600;6..12,700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+body{margin:0;background:var(--bg-app);font-family:var(--font-sans);padding:22px}
+.card{background:var(--bg-surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-sm);padding:16px;display:flex;gap:14px;align-items:center}
+.ph{width:60px;height:60px;border-radius:16px;background:repeating-linear-gradient(45deg,var(--warm-100),var(--warm-100) 7px,var(--warm-150) 7px,var(--warm-150) 14px);display:flex;align-items:center;justify-content:center;color:var(--text-muted);flex-shrink:0}
+.ph .icon{width:22px;height:22px}
+.info{flex:1}
+.info h4{font-family:var(--font-display);font-weight:800;font-size:18px;color:var(--text-strong);margin:0}
+.info p{font-size:13px;color:var(--text-secondary);margin:2px 0 8px}
+.bdg{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
+.bdg .d{width:6px;height:6px;border-radius:50%}
+.t{background:var(--brand-subtle);color:var(--teal-800)}.t .d{background:var(--teal-600)}
+.s{background:var(--success-50);color:var(--success-700)}
+.w{background:var(--warning-50);color:var(--warning-700)}
+.av{width:44px;height:44px;border-radius:50%;background:var(--gold-100);color:var(--gold-800);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--gold-100);color:var(--gold-900)}
+.st .d{width:7px;height:7px;border-radius:50%;background:var(--gold-700)}
+</style></head><body>
+<div class="card" style="margin-bottom:14px">
+<div class="ph"><i data-lucide="image" class="icon"></i></div>
+<div class="info"><h4>Bella</h4><p>Golden Retriever · 3 yrs · 28 kg</p>
+<span class="bdg t"><span class="d"></span>Dog</span> <span class="bdg s">Vaccinated</span> <span class="bdg w">Meds due</span></div>
+<i data-lucide="chevron-right" style="color:var(--text-muted)"></i>
+</div>
+<div class="card">
+<div class="av">J</div>
+<div class="info"><h4 style="font-size:16px">Jordan P.</h4><p style="margin-bottom:0">Caretaker · 4.9 ★ · 0.8 mi away</p></div>
+<span class="st"><span class="d"></span>In progress</span>
+</div>
+<script>lucide.createIcons();</script></body></html>

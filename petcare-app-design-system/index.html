@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pawlex — Petcare Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="colors_and_type.css" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg-app);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .icon { width: 20px; height: 20px; stroke-width: 2.25; }
+
+  /* ---- top bar ---- */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; gap: var(--space-3);
+    padding: var(--space-4) var(--space-6);
+    background: oklch(0.978 0.008 88 / 0.82);
+    backdrop-filter: blur(14px) saturate(1.2);
+    border-bottom: 1px solid var(--border);
+  }
+  .brandmark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px; border-radius: var(--radius-md);
+    background: var(--brand); color: var(--text-on-brand);
+    box-shadow: var(--shadow-sm);
+  }
+  .brandmark .icon { width: 22px; height: 22px; stroke-width: 2.5; }
+  .topbar .name { font-family: var(--font-display); font-weight: 900; font-size: 19px; letter-spacing: -0.02em; color: var(--text-strong); }
+  .topbar .ver { margin-left: auto; }
+  .pill-ver { font-family: var(--font-mono); font-size: 12px; color: var(--brand-text); background: var(--brand-subtle); padding: 5px 12px; border-radius: var(--radius-pill); font-weight: 500; }
+
+  /* ---- layout ---- */
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 var(--space-6) var(--space-12); }
+  section { padding-top: var(--space-11); scroll-margin-top: 80px; }
+  .sec-head { display: flex; align-items: baseline; gap: var(--space-4); margin-bottom: var(--space-6); flex-wrap: wrap; }
+  .sec-num { font-family: var(--font-mono); font-size: 13px; color: var(--brand-text); font-weight: 500; }
+  .sec-title { font-family: var(--font-display); font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-strong); }
+  .sec-desc { color: var(--text-secondary); font-size: 15px; max-width: 620px; }
+
+  .panel {
+    background: var(--bg-surface); border: 1px solid var(--border);
+    border-radius: var(--radius-xl); padding: var(--space-7);
+    box-shadow: var(--shadow-sm);
+  }
+  .grid { display: grid; gap: var(--space-4); }
+  .label { font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: var(--space-3); }
+
+  /* ---- hero ---- */
+  .hero { padding-top: var(--space-9); }
+  .hero-card {
+    background: linear-gradient(135deg, var(--teal-700), var(--teal-900));
+    border-radius: var(--radius-2xl); padding: var(--space-9);
+    color: var(--text-on-brand); position: relative; overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .hero-card::after {
+    content: ""; position: absolute; right: -80px; top: -80px; width: 340px; height: 340px;
+    background: radial-gradient(circle, var(--gold-500) 0%, transparent 68%); opacity: 0.34;
+  }
+  .hero-card .eyebrow { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.04em; opacity: 0.82; margin-bottom: var(--space-4); }
+  .hero-card h1 { font-family: var(--font-display); font-size: 46px; line-height: 1.02; font-weight: 900; letter-spacing: -0.03em; max-width: 16ch; }
+  .hero-card p { margin-top: var(--space-5); font-size: 17px; line-height: 1.55; max-width: 56ch; opacity: 0.92; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); position: relative; z-index: 1; }
+  .hero-chip { font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: var(--radius-pill); background: oklch(1 0 0 / 0.14); border: 1px solid oklch(1 0 0 / 0.22); backdrop-filter: blur(4px); }
+
+  /* rationale */
+  .rationale { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); margin-top: var(--space-5); }
+  .why { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-5); }
+  .why .ic { display: inline-flex; width: 34px; height: 34px; border-radius: var(--radius-sm); align-items: center; justify-content: center; margin-bottom: var(--space-3); }
+  .why h4 { font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--text-strong); margin-bottom: 4px; }
+  .why p { font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
+
+  /* ---- color ramps ---- */
+  .ramp { display: grid; grid-template-columns: repeat(11, 1fr); border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); }
+  .ramp .stop { aspect-ratio: 1 / 1.5; display: flex; align-items: flex-end; padding: 6px; }
+  .ramp .stop span { font-family: var(--font-mono); font-size: 10px; font-weight: 500; }
+  .ramp-row { margin-bottom: var(--space-5); }
+  .ramp-row .rl { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2); }
+  .ramp-row .rl b { font-family: var(--font-display); font-weight: 800; font-size: 15px; color: var(--text-strong); }
+  .ramp-row .rl span { font-size: 12px; color: var(--text-muted); }
+
+  .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: var(--space-3); }
+  .sw { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+  .sw .chip { height: 64px; }
+  .sw .meta { padding: 10px 12px; }
+  .sw .meta b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 13px; color: var(--text-strong); }
+  .sw .meta code { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+
+  /* ---- type ---- */
+  .type-row { display: flex; align-items: baseline; gap: var(--space-5); padding: var(--space-4) 0; border-bottom: 1px solid var(--divider); }
+  .type-row:last-child { border-bottom: 0; }
+  .type-row .tag { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); min-width: 96px; }
+  .type-row .spec { margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+
+  /* ---- spacing / radius ---- */
+  .space-demo { display: flex; align-items: flex-end; gap: var(--space-3); flex-wrap: wrap; }
+  .space-demo .u { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .space-demo .bar { background: var(--brand); border-radius: 4px 4px 0 0; width: 28px; }
+  .space-demo .u span { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+  .radius-demo { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+  .radius-demo .r { text-align: center; }
+  .radius-demo .box { width: 78px; height: 78px; background: var(--brand-subtle); border: 2px solid var(--brand); }
+  .radius-demo span { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 8px; }
+
+  .elev-demo { display: grid; grid-template-columns: repeat(5,1fr); gap: var(--space-5); }
+  .elev-demo .e { background: var(--bg-surface); border-radius: var(--radius-lg); height: 96px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; }
+  .elev-demo .e span { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+
+  /* ---- components ---- */
+  .demo-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: var(--space-4); }
+  .demo-cell { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-6); }
+  .demo-cell .label { margin-bottom: var(--space-4); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .col { display: flex; flex-direction: column; gap: var(--space-3); }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--font-sans); font-weight: 700; font-size: 15px; border: 1px solid transparent; border-radius: var(--radius-pill); padding: 11px 20px; cursor: pointer; transition: all var(--dur) var(--ease-out); }
+  .btn .icon { width: 18px; height: 18px; }
+  .btn-primary { background: var(--brand); color: var(--text-on-brand); box-shadow: var(--shadow-sm); }
+  .btn-primary:hover { background: var(--brand-hover); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+  .btn-primary:active { background: var(--brand-active); transform: translateY(0); }
+  .btn-accent { background: var(--accent); color: var(--text-on-accent); box-shadow: var(--shadow-sm); }
+  .btn-accent:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+  .btn-secondary { background: var(--brand-subtle); color: var(--brand-text); }
+  .btn-secondary:hover { background: var(--brand-subtle-2); }
+  .btn-outline { background: var(--bg-surface); color: var(--text-strong); border-color: var(--border-strong); }
+  .btn-outline:hover { border-color: var(--brand); color: var(--brand-text); }
+  .btn-ghost { background: transparent; color: var(--text-secondary); }
+  .btn-ghost:hover { background: var(--warm-100); color: var(--text-strong); }
+  .btn-danger { background: var(--danger-500); color: #fff; }
+  .btn-danger:hover { background: var(--danger-600); }
+  .btn:disabled { background: var(--warm-150); color: var(--text-disabled); box-shadow: none; cursor: not-allowed; transform: none; border-color: transparent; }
+  .btn-sm { font-size: 13px; padding: 8px 14px; }
+  .btn-lg { font-size: 16px; padding: 14px 26px; }
+  .btn-icon { padding: 11px; width: 44px; height: 44px; }
+  .btn-icon .icon { width: 20px; height: 20px; }
+
+  /* inputs */
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+  .input { display: flex; align-items: center; gap: 10px; background: var(--bg-surface); border: 1.5px solid var(--border-strong); border-radius: var(--radius-md); padding: 12px 14px; transition: all var(--dur) var(--ease-out); }
+  .input:focus-within { border-color: var(--brand); box-shadow: var(--ring); }
+  .input .icon { width: 18px; height: 18px; color: var(--text-muted); }
+  .input input { border: 0; outline: 0; background: transparent; font-family: var(--font-sans); font-size: 15px; color: var(--text-strong); width: 100%; }
+  .input input::placeholder { color: var(--text-muted); }
+  .input.err { border-color: var(--danger-500); }
+  .field .hint { font-size: 12px; color: var(--text-muted); }
+  .field .hint.err { color: var(--danger-600); }
+
+  /* badges & status */
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: var(--radius-pill); }
+  .badge .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .b-neutral { background: var(--warm-150); color: var(--warm-700); }
+  .b-teal { background: var(--brand-subtle); color: var(--teal-800); }
+  .b-gold { background: var(--gold-100); color: var(--gold-900); }
+  .b-success { background: var(--success-50); color: var(--success-700); }
+  .b-warning { background: var(--warning-50); color: var(--warning-700); }
+  .b-danger { background: var(--danger-50); color: var(--danger-700); }
+  .b-info { background: var(--info-50); color: var(--info-700); }
+
+  .status { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; padding: 6px 13px; border-radius: var(--radius-pill); }
+  .status .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .live .dot { animation: pulse 1.4s var(--ease-out) infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 currentColor; opacity: 1; } 50% { box-shadow: 0 0 0 5px transparent; opacity: 0.65; } }
+
+  /* avatars */
+  .avatar { border-radius: 50%; object-fit: cover; border: 2px solid var(--bg-surface); background: var(--warm-100); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 800; color: var(--brand-text); overflow: hidden; }
+  .av-stack { display: flex; }
+  .av-stack .avatar { margin-left: -10px; box-shadow: var(--shadow-xs); }
+  .av-stack .avatar:first-child { margin-left: 0; }
+  .av-pet { border-radius: var(--radius-md); }
+
+  /* toggle */
+  .toggle { width: 46px; height: 28px; border-radius: var(--radius-pill); background: var(--warm-300); position: relative; cursor: pointer; transition: background var(--dur); border: 0; }
+  .toggle.on { background: var(--brand); }
+  .toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform var(--dur) var(--ease-spring); box-shadow: var(--shadow-sm); }
+  .toggle.on::after { transform: translateX(18px); }
+
+  /* segmented */
+  .segmented { display: inline-flex; background: var(--warm-100); border-radius: var(--radius-pill); padding: 4px; gap: 2px; }
+  .segmented button { border: 0; background: transparent; font-family: var(--font-sans); font-weight: 600; font-size: 13px; color: var(--text-secondary); padding: 7px 16px; border-radius: var(--radius-pill); cursor: pointer; }
+  .segmented button.active { background: var(--bg-surface); color: var(--brand-text); box-shadow: var(--shadow-xs); }
+
+  /* rating */
+  .stars { display: inline-flex; gap: 2px; color: var(--gold-500); }
+  .stars .icon { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+  .stars .empty { color: var(--warm-300); }
+
+  /* example cards */
+  .ex-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); overflow: hidden; }
+  .pet-card { padding: var(--space-5); display: flex; gap: var(--space-4); align-items: center; }
+  .pet-photo { width: 64px; height: 64px; border-radius: var(--radius-lg); background: repeating-linear-gradient(45deg, var(--warm-100), var(--warm-100) 8px, var(--warm-150) 8px, var(--warm-150) 16px); display: flex; align-items: center; justify-content: center; color: var(--text-muted); flex-shrink: 0; }
+  .pet-card .info { flex: 1; min-width: 0; }
+  .pet-card .info h4 { font-family: var(--font-display); font-weight: 800; font-size: 18px; color: var(--text-strong); }
+  .pet-card .info p { font-size: 13px; color: var(--text-secondary); }
+
+  .assign-card { padding: var(--space-5); }
+  .assign-head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
+  .assign-head .info { flex: 1; }
+  .assign-head h4 { font-family: var(--font-display); font-weight: 800; font-size: 16px; color: var(--text-strong); }
+  .assign-head p { font-size: 13px; color: var(--text-secondary); }
+  .assign-meta { display: flex; gap: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--divider); }
+  .assign-meta .m .k { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); }
+  .assign-meta .m .v { font-family: var(--font-display); font-weight: 800; font-size: 16px; color: var(--text-strong); }
+
+  /* stat card */
+  .stat { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-5); }
+  .stat .ic { width: 38px; height: 38px; border-radius: var(--radius-sm); display: inline-flex; align-items: center; justify-content: center; margin-bottom: var(--space-4); }
+  .stat .v { font-family: var(--font-display); font-weight: 900; font-size: 28px; color: var(--text-strong); letter-spacing: -0.02em; }
+  .stat .k { font-size: 13px; color: var(--text-secondary); }
+  .stat .delta { font-size: 12px; font-weight: 700; margin-top: 6px; display: inline-flex; align-items: center; gap: 3px; }
+  .stat .delta.up { color: var(--success-700); }
+
+  /* list row */
+  .lrow { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md); }
+  .lrow:hover { background: var(--warm-100); }
+  .lrow .info { flex: 1; }
+  .lrow .info b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--text-strong); }
+  .lrow .info span { font-size: 13px; color: var(--text-secondary); }
+
+  /* status flow */
+  .flow { display: flex; align-items: center; gap: 0; flex-wrap: wrap; }
+  .flow .node { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 1; min-width: 92px; }
+  .flow .node .ring { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid; background: var(--bg-surface); }
+  .flow .node small { font-family: var(--font-display); font-weight: 700; font-size: 13px; color: var(--text-strong); }
+  .flow .node em { font-style: normal; font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+  .flow .link { height: 2px; flex: 0.5; background: var(--border-strong); min-width: 24px; margin-bottom: 30px; }
+
+  /* role cards */
+  .roles { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--space-4); }
+  .role { border: 1px solid var(--border); border-radius: var(--radius-xl); padding: var(--space-6); background: var(--bg-surface); }
+  .role .ic { width: 46px; height: 46px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-4); }
+  .role h4 { font-family: var(--font-display); font-weight: 800; font-size: 18px; color: var(--text-strong); }
+  .role .pp { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin: 2px 0 10px; }
+  .role ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .role li { font-size: 13px; color: var(--text-secondary); display: flex; gap: 8px; align-items: flex-start; }
+  .role li .icon { width: 15px; height: 15px; color: var(--brand); flex-shrink: 0; margin-top: 2px; }
+
+  @media (max-width: 760px) {
+    .rationale, .demo-grid, .roles { grid-template-columns: 1fr; }
+    .elev-demo { grid-template-columns: repeat(2,1fr); }
+    .hero-card h1 { font-size: 34px; }
+    .ramp .stop span { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="brandmark"><i data-lucide="paw-print" class="icon"></i></span>
+  <span class="name">Pawlex</span>
+  <span class="ver"><span class="pill-ver">v1.0 · Design System</span></span>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" id="overview" style="padding-top:var(--space-7)">
+    <div class="hero-card">
+      <div class="eyebrow">PETCARE SERVICES PLATFORM · DESIGN SYSTEM</div>
+      <h1>Care that feels personal, run with operational precision.</h1>
+      <p>Pawlex connects pet parents with trusted caretakers, and gives the team behind the scenes the tools to assign, track, and bill every visit. One warm, trustworthy visual language across three roles — Admin, Pet&nbsp;Parent, and Caretaker.</p>
+      <div class="hero-chips">
+        <span class="hero-chip">Pine Teal + Marigold</span>
+        <span class="hero-chip">Nunito · Nunito Sans</span>
+        <span class="hero-chip">Light mode first</span>
+        <span class="hero-chip">Mobile · iOS / Android</span>
+      </div>
+    </div>
+
+    <div class="rationale">
+      <div class="why">
+        <span class="ic" style="background:var(--brand-subtle);color:var(--brand-text)"><i data-lucide="shield-check" class="icon"></i></span>
+        <h4>Teal earns trust</h4>
+        <p>You're handing over a family member. Pine teal reads as calm, health-adjacent and dependable — the backbone of every primary action.</p>
+      </div>
+      <div class="why">
+        <span class="ic" style="background:var(--gold-100);color:var(--gold-800)"><i data-lucide="sun" class="icon"></i></span>
+        <h4>Marigold brings warmth</h4>
+        <p>A single energetic accent for the joyful moments — a live walk, a finished visit, a highlight. Used sparingly so it always means "something good is happening".</p>
+      </div>
+      <div class="why">
+        <span class="ic" style="background:var(--warm-150);color:var(--text-strong)"><i data-lucide="type" class="icon"></i></span>
+        <h4>Rounded, never childish</h4>
+        <p>Nunito's soft terminals feel friendly; Nunito Sans keeps dense admin tables and pricing crisp and legible. Friendly to parents, serious for ops.</p>
+      </div>
+      <div class="why">
+        <span class="ic" style="background:var(--info-50);color:var(--info-700)"><i data-lucide="route" class="icon"></i></span>
+        <h4>Status is the spine</h4>
+        <p>Every visit moves Requested → Assigned → In&nbsp;Progress → Completed. The color system encodes that lifecycle so any role reads state at a glance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR -->
+  <section id="color">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">Color</h2>
+    </div>
+    <p class="sec-desc" style="margin-bottom:var(--space-6)">Perceptually-even OKLCH ramps. Teal drives brand &amp; actions, marigold is the lone warm accent, neutrals are subtly warm (not dead gray), and four semantic families cover system feedback.</p>
+
+    <div class="panel">
+      <div class="ramp-row">
+        <div class="rl"><b>Primary · Pine Teal</b><span>Brand · primary buttons · active &amp; selected · links</span></div>
+        <div class="ramp" id="ramp-teal"></div>
+      </div>
+      <div class="ramp-row">
+        <div class="rl"><b>Accent · Marigold</b><span>Live sessions · highlights · secondary CTAs · streaks</span></div>
+        <div class="ramp" id="ramp-gold"></div>
+      </div>
+      <div class="ramp-row" style="margin-bottom:0">
+        <div class="rl"><b>Neutral · Warm Sand</b><span>Text · surfaces · borders · dividers</span></div>
+        <div class="ramp" id="ramp-warm"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:var(--space-4)">
+      <div class="label">Semantic</div>
+      <div class="swatch-grid">
+        <div class="sw"><div class="chip" style="background:var(--success-500)"></div><div class="meta"><b>Success</b><code>completed · paid</code></div></div>
+        <div class="sw"><div class="chip" style="background:var(--warning-500)"></div><div class="meta"><b>Warning</b><code>due soon · attention</code></div></div>
+        <div class="sw"><div class="chip" style="background:var(--danger-500)"></div><div class="meta"><b>Danger</b><code>cancelled · overdue</code></div></div>
+        <div class="sw"><div class="chip" style="background:var(--info-500)"></div><div class="meta"><b>Info</b><code>requested · pending</code></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TYPE -->
+  <section id="type">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Typography</h2></div>
+    <p class="sec-desc" style="margin-bottom:var(--space-6)">A single rounded superfamily. <b>Nunito</b> (800/900) for headlines and numbers that should feel warm; <b>Nunito Sans</b> for body, UI and data; <b>JetBrains Mono</b> for IDs, timers and pricing alignment.</p>
+    <div class="panel">
+      <div class="type-row"><span class="tag">display-lg</span><span class="t-display-lg">Good morning, Maya</span><span class="spec">Nunito 800 · 40/44</span></div>
+      <div class="type-row"><span class="tag">h1</span><span class="t-h1">Today's visits</span><span class="spec">Nunito 800 · 28/34</span></div>
+      <div class="type-row"><span class="tag">h2</span><span class="t-h2">Bella's care history</span><span class="spec">Nunito 700 · 24/30</span></div>
+      <div class="type-row"><span class="tag">h3</span><span class="t-h3">Assigned caretaker</span><span class="spec">Nunito 700 · 20/26</span></div>
+      <div class="type-row"><span class="tag">body-lg</span><span class="t-body-lg">A 30-minute neighborhood walk with water and a treat.</span><span class="spec">Nunito Sans 400 · 17/26</span></div>
+      <div class="type-row"><span class="tag">body</span><span class="t-body">Caretaker checks in, shares live location, and logs each task as it's done.</span><span class="spec">Nunito Sans 400 · 15/22</span></div>
+      <div class="type-row"><span class="tag">label</span><span class="t-label">Next visit</span><span class="spec">Nunito Sans 700 · 12 · +6% caps</span></div>
+      <div class="type-row"><span class="tag">mono</span><span class="t-mono" style="font-size:15px;color:var(--text-strong)">VISIT-4827 · 00:24:13 · $36.00</span><span class="spec">JetBrains Mono · tabular</span></div>
+    </div>
+  </section>
+
+  <!-- SPACING / RADIUS / ELEVATION -->
+  <section id="foundations">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Space, radius &amp; elevation</h2></div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:var(--space-4)">
+      <div class="panel">
+        <div class="label">Spacing · 4px base</div>
+        <div class="space-demo" id="space-demo"></div>
+      </div>
+      <div class="panel">
+        <div class="label">Radius</div>
+        <div class="radius-demo">
+          <div class="r"><div class="box" style="border-radius:var(--radius-sm)"></div><span>sm 10</span></div>
+          <div class="r"><div class="box" style="border-radius:var(--radius-md)"></div><span>md 14</span></div>
+          <div class="r"><div class="box" style="border-radius:var(--radius-lg)"></div><span>lg 18</span></div>
+          <div class="r"><div class="box" style="border-radius:var(--radius-xl)"></div><span>xl 24</span></div>
+          <div class="r"><div class="box" style="border-radius:var(--radius-pill)"></div><span>pill</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:var(--space-4)">
+      <div class="label">Elevation · warm shadows</div>
+      <div class="elev-demo">
+        <div class="e" style="box-shadow:var(--shadow-xs)"><span>xs</span></div>
+        <div class="e" style="box-shadow:var(--shadow-sm)"><span>sm</span></div>
+        <div class="e" style="box-shadow:var(--shadow-md)"><span>md</span></div>
+        <div class="e" style="box-shadow:var(--shadow-lg)"><span>lg</span></div>
+        <div class="e" style="box-shadow:var(--shadow-xl)"><span>xl</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section id="components">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Components</h2></div>
+    <p class="sec-desc" style="margin-bottom:var(--space-6)">Core building blocks, on-brand and interaction-ready. Buttons are pill-shaped for the friendly Fi-like feel; inputs and cards use softer radii.</p>
+
+    <div class="demo-grid">
+      <div class="demo-cell">
+        <div class="label">Buttons</div>
+        <div class="col">
+          <div class="row">
+            <button class="btn btn-primary"><i data-lucide="plus" class="icon"></i>New visit</button>
+            <button class="btn btn-accent"><i data-lucide="play" class="icon"></i>Start walk</button>
+            <button class="btn btn-secondary">Reschedule</button>
+          </div>
+          <div class="row">
+            <button class="btn btn-outline">Outline</button>
+            <button class="btn btn-ghost">Ghost</button>
+            <button class="btn btn-danger">Cancel visit</button>
+            <button class="btn btn-primary" disabled>Disabled</button>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary btn-sm">Small</button>
+            <button class="btn btn-primary btn-lg">Large</button>
+            <button class="btn btn-outline btn-icon"><i data-lucide="message-circle" class="icon"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-cell">
+        <div class="label">Inputs</div>
+        <div class="col">
+          <div class="field">
+            <label>Search caretakers</label>
+            <div class="input"><i data-lucide="search" class="icon"></i><input placeholder="Name, area, or skill…" /></div>
+          </div>
+          <div class="field">
+            <label>Client email</label>
+            <div class="input err"><i data-lucide="mail" class="icon"></i><input value="maya@" /></div>
+            <span class="hint err">Enter a valid email address.</span>
+          </div>
+          <div class="row" style="gap:var(--space-5)">
+            <span style="font-size:14px;font-weight:600;color:var(--text-secondary)">Notifications</span>
+            <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+            <div class="segmented"><button class="active">Day</button><button>Week</button><button>Month</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-cell">
+        <div class="label">Badges &amp; tags</div>
+        <div class="col">
+          <div class="row">
+            <span class="badge b-teal"><span class="dot" style="background:var(--teal-600)"></span>Dog</span>
+            <span class="badge b-gold">Premium</span>
+            <span class="badge b-neutral">Cat</span>
+            <span class="badge b-success">Vaccinated</span>
+            <span class="badge b-warning">Meds due</span>
+            <span class="badge b-danger">Allergy</span>
+          </div>
+          <div class="label" style="margin:8px 0 0">Rating &amp; avatars</div>
+          <div class="row">
+            <span class="stars"><i data-lucide="star" class="icon"></i><i data-lucide="star" class="icon"></i><i data-lucide="star" class="icon"></i><i data-lucide="star" class="icon"></i><i data-lucide="star" class="icon empty"></i></span>
+            <span style="font-size:13px;color:var(--text-secondary);font-weight:600">4.0 · 128</span>
+            <div class="av-stack" style="margin-left:auto">
+              <span class="avatar" style="width:34px;height:34px;font-size:13px">M</span>
+              <span class="avatar" style="width:34px;height:34px;font-size:13px;color:var(--gold-800);background:var(--gold-100)">J</span>
+              <span class="avatar" style="width:34px;height:34px;font-size:13px;background:var(--info-50);color:var(--info-700)">+5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-cell">
+        <div class="label">Stat tile · Admin</div>
+        <div class="grid" style="grid-template-columns:1fr 1fr">
+          <div class="stat">
+            <span class="ic" style="background:var(--brand-subtle);color:var(--brand-text)"><i data-lucide="footprints" class="icon"></i></span>
+            <div class="v tnum">48</div>
+            <div class="k">Visits today</div>
+            <div class="delta up"><i data-lucide="trending-up" class="icon" style="width:14px;height:14px"></i>+12%</div>
+          </div>
+          <div class="stat">
+            <span class="ic" style="background:var(--gold-100);color:var(--gold-800)"><i data-lucide="wallet" class="icon"></i></span>
+            <div class="v tnum">$1,284</div>
+            <div class="k">Billed today</div>
+            <div class="delta up"><i data-lucide="trending-up" class="icon" style="width:14px;height:14px"></i>+8%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- example composite cards -->
+    <div class="demo-grid" style="margin-top:var(--space-4)">
+      <div class="ex-card pet-card">
+        <div class="pet-photo"><i data-lucide="image" class="icon"></i></div>
+        <div class="info">
+          <h4>Bella</h4>
+          <p>Golden Retriever · 3 yrs · 28 kg</p>
+          <div class="row" style="margin-top:8px">
+            <span class="badge b-teal"><span class="dot" style="background:var(--teal-600)"></span>Dog</span>
+            <span class="badge b-success">Vaccinated</span>
+          </div>
+        </div>
+        <i data-lucide="chevron-right" class="icon" style="color:var(--text-muted)"></i>
+      </div>
+
+      <div class="ex-card assign-card">
+        <div class="assign-head">
+          <span class="avatar" style="width:44px;height:44px">J</span>
+          <div class="info">
+            <h4>Jordan P.</h4>
+            <p>Caretaker · 4.9 ★ · 0.8 mi away</p>
+          </div>
+          <span class="status live" style="background:var(--gold-100);color:var(--gold-900)"><span class="dot" style="background:var(--gold-700)"></span>In progress</span>
+        </div>
+        <div class="assign-meta">
+          <div class="m"><div class="k">Task</div><div class="v">Walk</div></div>
+          <div class="m"><div class="k">Elapsed</div><div class="v tnum">24:13</div></div>
+          <div class="m"><div class="k">Price</div><div class="v tnum">$36</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATUS SYSTEM -->
+  <section id="status">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">Visit lifecycle</h2></div>
+    <p class="sec-desc" style="margin-bottom:var(--space-6)">The operational heart of Pawlex. Every visit flows through these states, each mapped to a fixed color so Admin, Parent and Caretaker all read status identically.</p>
+    <div class="panel">
+      <div class="flow">
+        <div class="node"><span class="ring" style="border-color:var(--info-500);color:var(--info-700)"><i data-lucide="hand" class="icon"></i></span><small>Requested</small><em>info</em></div>
+        <div class="link"></div>
+        <div class="node"><span class="ring" style="border-color:var(--teal-600);color:var(--teal-700)"><i data-lucide="user-check" class="icon"></i></span><small>Assigned</small><em>primary</em></div>
+        <div class="link"></div>
+        <div class="node"><span class="ring" style="border-color:var(--gold-600);color:var(--gold-800)"><i data-lucide="footprints" class="icon"></i></span><small>In&nbsp;Progress</small><em>accent · live</em></div>
+        <div class="link"></div>
+        <div class="node"><span class="ring" style="border-color:var(--success-500);color:var(--success-700)"><i data-lucide="check-check" class="icon"></i></span><small>Completed</small><em>success</em></div>
+        <div class="link"></div>
+        <div class="node"><span class="ring" style="border-color:var(--warm-400);color:var(--warm-600)"><i data-lucide="x" class="icon"></i></span><small>Cancelled</small><em>neutral</em></div>
+      </div>
+      <div class="row" style="margin-top:var(--space-7);justify-content:center">
+        <span class="status" style="background:var(--info-50);color:var(--info-700)"><span class="dot" style="background:var(--info-500)"></span>Requested</span>
+        <span class="status" style="background:var(--brand-subtle);color:var(--teal-800)"><span class="dot" style="background:var(--teal-600)"></span>Assigned</span>
+        <span class="status live" style="background:var(--gold-100);color:var(--gold-900)"><span class="dot" style="background:var(--gold-700)"></span>In progress</span>
+        <span class="status" style="background:var(--success-50);color:var(--success-700)"><span class="dot" style="background:var(--success-500)"></span>Completed</span>
+        <span class="status" style="background:var(--warm-150);color:var(--warm-700)"><span class="dot" style="background:var(--warm-400)"></span>Cancelled</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLES -->
+  <section id="roles">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">Three roles, one system</h2></div>
+    <p class="sec-desc" style="margin-bottom:var(--space-6)">Role-based access shapes what each person sees. The visual language stays constant; the data and primary actions change.</p>
+    <div class="roles">
+      <div class="role">
+        <span class="ic" style="background:var(--warm-900);color:var(--warm-50)"><i data-lucide="layout-dashboard" class="icon"></i></span>
+        <h4>Admin</h4>
+        <div class="pp">role · ink</div>
+        <ul>
+          <li><i data-lucide="check" class="icon"></i>Add clients &amp; their pets</li>
+          <li><i data-lucide="check" class="icon"></i>Assign caretakers for a duration</li>
+          <li><i data-lucide="check" class="icon"></i>Track location, time &amp; pricing</li>
+          <li><i data-lucide="check" class="icon"></i>Dashboards &amp; billing</li>
+        </ul>
+      </div>
+      <div class="role">
+        <span class="ic" style="background:var(--brand-subtle);color:var(--brand-text)"><i data-lucide="heart" class="icon"></i></span>
+        <h4>Pet Parent</h4>
+        <div class="pp">role · teal</div>
+        <ul>
+          <li><i data-lucide="check" class="icon"></i>See who's caring for their pet</li>
+          <li><i data-lucide="check" class="icon"></i>Live tracking of active visits</li>
+          <li><i data-lucide="check" class="icon"></i>Full care history &amp; receipts</li>
+          <li><i data-lucide="check" class="icon"></i>Rate &amp; rebook caretakers</li>
+        </ul>
+      </div>
+      <div class="role">
+        <span class="ic" style="background:var(--gold-100);color:var(--gold-800)"><i data-lucide="briefcase" class="icon"></i></span>
+        <h4>Caretaker</h4>
+        <div class="pp">role · marigold</div>
+        <ul>
+          <li><i data-lucide="check" class="icon"></i>Today's assignments</li>
+          <li><i data-lucide="check" class="icon"></i>Live session: timer + tasks</li>
+          <li><i data-lucide="check" class="icon"></i>Check-in &amp; share location</li>
+          <li><i data-lucide="check" class="icon"></i>History of pets cared for</li>
+        </ul>
+      </div>
+    </div>
+    <div class="row" style="margin-top:var(--space-7);justify-content:center">
+      <a class="btn btn-primary btn-lg" href="ui_kits/app/index.html"><i data-lucide="smartphone" class="icon"></i>See the system on real screens</a>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const TEAL = ['50','100','200','300','400','500','600','700','800','900','950'];
+  function buildRamp(id, varName) {
+    const el = document.getElementById(id);
+    TEAL.forEach((s,i) => {
+      const stop = document.createElement('div');
+      stop.className = 'stop';
+      stop.style.background = `var(--${varName}-${s})`;
+      const dark = i < 5;
+      stop.innerHTML = `<span style="color:${dark ? 'var(--warm-700)' : 'rgba(255,255,255,.92)'}">${s}</span>`;
+      el.appendChild(stop);
+    });
+  }
+  buildRamp('ramp-teal','teal');
+  buildRamp('ramp-gold','gold');
+  buildRamp('ramp-warm','warm');
+
+  // spacing demo
+  const SP = [1,2,3,4,5,6,7,8,9,10];
+  const px = {1:4,2:8,3:12,4:16,5:20,6:24,7:32,8:40,9:48,10:64};
+  const sd = document.getElementById('space-demo');
+  SP.forEach(n => {
+    const u = document.createElement('div'); u.className='u';
+    u.innerHTML = `<div class="bar" style="height:${px[n]}px"></div><span>${n}</span><span style="color:var(--text-disabled)">${px[n]}</span>`;
+    sd.appendChild(u);
+  });
+
+  lucide.createIcons();
+</script>
+</body>
+</html>

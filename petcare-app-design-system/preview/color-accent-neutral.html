@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+body{margin:0;background:var(--bg-app);font-family:var(--font-sans);padding:22px}
+.ramp{display:grid;grid-template-columns:repeat(11,1fr);border-radius:12px;overflow:hidden;border:1px solid var(--border);margin-bottom:18px}
+.stop{height:62px;display:flex;align-items:flex-end;padding:6px}
+.stop span{font-family:var(--font-mono);font-size:10px}
+.cap{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.cap b{font-family:var(--font-display);font-weight:800;font-size:16px;color:var(--text-strong)}
+.cap em{font-style:normal;font-size:12px;color:var(--text-muted);font-family:var(--font-mono)}
+</style></head><body>
+<div class="cap"><b>Accent · Marigold</b><em>hue 75 · warmth &amp; live</em></div>
+<div class="ramp" id="g"></div>
+<div class="cap"><b>Neutral · Warm Sand</b><em>hue 80 · text &amp; surfaces</em></div>
+<div class="ramp" id="n"></div>
+<script>
+const S=['50','100','200','300','400','500','600','700','800','900','950'];
+const fill=(id,fam,light)=>document.getElementById(id).innerHTML=S.map((s,i)=>`<div class="stop" style="background:var(--${fam}-${s})"><span style="color:${i<light?'var(--warm-800)':'rgba(255,255,255,.92)'}">${s}</span></div>`).join('');
+fill('g','gold',6); fill('n','warm',5);
+</script></body></html>

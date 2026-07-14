@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+body{margin:0;background:var(--bg-app);font-family:var(--font-sans);padding:24px;display:flex;gap:40px;flex-wrap:wrap}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin:0 0 14px}
+.space{display:flex;align-items:flex-end;gap:10px}
+.u{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bar{background:var(--brand);border-radius:4px 4px 0 0;width:24px}
+.u span{font-family:var(--font-mono);font-size:10px;color:var(--text-muted)}
+.radius{display:flex;gap:16px}
+.box{width:64px;height:64px;background:var(--brand-subtle);border:2px solid var(--brand)}
+.r span{display:block;font-family:var(--font-mono);font-size:10px;color:var(--text-muted);margin-top:7px;text-align:center}
+</style></head><body>
+<div><p class="lbl">Spacing · 4px base</p><div class="space" id="s"></div></div>
+<div><p class="lbl">Radius</p><div class="radius">
+<div class="r"><div class="box" style="border-radius:var(--radius-sm)"></div><span>sm 10</span></div>
+<div class="r"><div class="box" style="border-radius:var(--radius-md)"></div><span>md 14</span></div>
+<div class="r"><div class="box" style="border-radius:var(--radius-lg)"></div><span>lg 18</span></div>
+<div class="r"><div class="box" style="border-radius:var(--radius-xl)"></div><span>xl 24</span></div>
+<div class="r"><div class="box" style="border-radius:999px"></div><span>pill</span></div>
+</div></div>
+<script>
+const px=[4,8,12,16,24,32,48,64];
+document.getElementById('s').innerHTML=px.map((p,i)=>`<div class="u"><div class="bar" style="height:${p}px"></div><span>${i+1}</span></div>`).join('');
+</script></body></html>

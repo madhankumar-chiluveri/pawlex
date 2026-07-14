@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pawlex — Sample App Screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../colors_and_type.css" />
+<link rel="stylesheet" href="screens.css" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  html, body { margin: 0; height: 100%; background: #f0eee9; }
+  #root { height: 100vh; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="ios-frame.jsx"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="ui.jsx"></script>
+<script type="text/babel" src="screens-parent.jsx"></script>
+<script type="text/babel" src="screens-caretaker.jsx"></script>
+<script type="text/babel" src="screens-admin.jsx"></script>
+
+<script type="text/babel">
+  const { DesignCanvas, DCSection, DCArtboard, IOSDevice } = window;
+  const W = 402, H = 874;
+  const boardStyle = { background: 'transparent', borderRadius: 48, overflow: 'visible', boxShadow: 'none' };
+
+  // Return the actual DCArtboard element (NOT wrapped in another component) so
+  // DCSection recognizes it among its children.
+  function board(id, label, Screen) {
+    return (
+      <DCArtboard key={id} id={id} label={label} width={W} height={H} style={boardStyle}>
+        <IOSDevice><Screen /></IOSDevice>
+      </DCArtboard>
+    );
+  }
+
+  function App() {
+    const {
+      ParentHome, ParentTracking, ParentHistory,
+      CaretakerToday, CaretakerActive, CaretakerEarnings,
+      AdminDashboard, AdminAssign, AdminClients,
+    } = window;
+    return (
+      <DesignCanvas>
+        <DCSection id="parent" title="Pet Parent" subtitle="The client app — see who's caring for your pet, track live, review history.">
+          {board('p-home', 'Home · live visit', ParentHome)}
+          {board('p-track', 'Live tracking', ParentTracking)}
+          {board('p-hist', 'Care history', ParentHistory)}
+        </DCSection>
+
+        <DCSection id="caretaker" title="Caretaker" subtitle="The agent app — today's schedule, the live session (running timer + tasks), and earnings.">
+          {board('c-today', "Today's schedule", CaretakerToday)}
+          {board('c-active', 'Active session · live', CaretakerActive)}
+          {board('c-earn', 'Earnings', CaretakerEarnings)}
+        </DCSection>
+
+        <DCSection id="admin" title="Admin" subtitle="Operations — dashboards, the assign-caretaker flow (the core action), and the client directory.">
+          {board('a-dash', 'Dashboard', AdminDashboard)}
+          {board('a-assign', 'Assign caretaker · interactive', AdminAssign)}
+          {board('a-clients', 'Clients & pets', AdminClients)}
+        </DCSection>
+      </DesignCanvas>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
